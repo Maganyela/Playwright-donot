@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "build", "command": "dotnet", "type": "process", "args": ["build"], "problemMatcher": "$msCompile", "group": { "kind": "build", "isDefault": true } },
+    { "label": "test", "command": "dotnet", "type": "process", "args": ["test"], "problemMatcher": "$msCompile", "group": "test" },
+    { "label": "test (headed)", "type": "shell", "command": "dotnet test", "options": { "env": { "HEADED": "1" } }, "problemMatcher": "$msCompile" },
+    { "label": "allure: serve report", "type": "shell", "command": "allure serve bin/Debug/net8.0/allure-results", "problemMatcher": [] },
+    { "label": "allure: generate report", "type": "shell", "command": "allure generate bin/Debug/net8.0/allure-results -o allure-report --clean", "problemMatcher": [] }
+  ]
+}
