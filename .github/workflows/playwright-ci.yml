@@ -43,7 +43,7 @@ jobs:
 
       - name: Execute automation tests
         run: >
-          dotnet test
+          xvfb-run --auto-servernum dotnet test
           --configuration Release
           --no-build
           --logger "trx;LogFileName=test-results.trx"
