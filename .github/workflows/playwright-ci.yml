@@ -1,0 +1,63 @@
+
+name: Playwright Ecommerce Automation CI
+
+on:
+  push:
+    branches:
+      - master
+
+  pull_request:
+    branches:
+      - master
+
+  workflow_dispatch:
+
+jobs:
+  playwright-tests:
+    name: Build and Run Playwright Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Check .NET version
+        run: dotnet --version
+
+      - name: Restore NuGet packages
+        run: dotnet restore
+
+      - name: Build project
+        run: dotnet build --configuration Release --no-restore
+
+
+      - name: Install Playwright browsers
+        shell: pwsh
+        run: |
+          & ./bin/Release/net8.0/playwright.ps1 install --with-deps
+
+      - name: Execute automation tests
+        run: >
+          dotnet test
+          --configuration Release
+          --no-build
+          --logger "trx;LogFileName=test-results.trx"
+
+      - name: Upload test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: |
+            **/TestResults/**
+            **/allure-results/**
+            **/screenshots/**
+            **/videos/**
+          if-no-files-found: ignore
+          retention-days: 14
+
